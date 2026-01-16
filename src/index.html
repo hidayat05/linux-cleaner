@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Linux Cleaner</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-container">
+    <!-- Sidebar -->
+    <nav class="sidebar">
+      <div class="brand">
+        <span>⚡</span> Linux Cleaner
+      </div>
+      <div class="nav-item active" data-view="dashboard">
+        <span class="icon">📊</span> Dashboard
+      </div>
+      <div class="nav-item" data-view="cleaner">
+        <span class="icon">🧹</span> Cleaner
+      </div>
+      <div class="nav-item" data-view="apps">
+        <span class="icon">📦</span> Apps
+      </div>
+      <div class="nav-item" data-view="huge">
+        <span class="icon">🐘</span> Huge Files
+      </div>
+      <div class="nav-item" data-view="analyzer">
+        <span class="icon">🔍</span> Disk Analyzer
+      </div>
+      <div class="nav-item" data-view="devtools">
+        <span class="icon">🛠️</span> Dev Tools
+      </div>
+      <div class="nav-item" data-view="about">
+        <span class="icon">ℹ️</span> About
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Dashboard View -->
+      <div id="view-dashboard" class="view-section">
+        <h1>System Overview</h1>
+        <div class="stats-grid">
+          <div class="card">
+            <h3>Total Cache Size</h3>
+            <div class="value" id="total-val">Calculating...</div>
+          </div>
+          <div class="card">
+            <h3>Items to Clean</h3>
+            <div class="value" id="items-val">0</div>
+          </div>
+          <div class="card">
+            <h3>Disk Usage (/)</h3>
+            <div class="value" id="disk-val">...</div>
+          </div>
+        </div>
+
+        <button id="btn-scan-all" class="btn-primary">Scan All Caches</button>
+      </div>
+
+      <!-- Cleaner View -->
+      <div id="view-cleaner" class="view-section hidden">
+        <h1>Clean up</h1>
+        <div class="cleaner-list" id="cleaner-list">
+          <!-- Items injected by JS -->
+          <div class="clean-item" id="item-pacman">
+            <div class="clean-info">
+              <div class="clean-title">Pacman Cache</div>
+              <div class="clean-desc">Package cache (/var/cache/pacman/pkg)</div>
+            </div>
+            <div class="clean-size" id="size-pacman">...</div>
+            <button class="btn-primary btn-clean" onclick="cleanItem('pacman')">Clean</button>
+          </div>
+
+          <div class="clean-item" id="item-yay">
+            <div class="clean-info">
+              <div class="clean-title">Yay Cache</div>
+              <div class="clean-desc">AUR helper cache (~/.cache/yay)</div>
+            </div>
+            <div class="clean-size" id="size-yay">...</div>
+            <button class="btn-primary btn-clean" onclick="cleanItem('yay')">Clean</button>
+          </div>
+
+          <div class="clean-item" id="item-flatpak">
+            <div class="clean-info">
+              <div class="clean-title">Flatpak Unused</div>
+              <div class="clean-desc">Unused runtimes and libraries</div>
+            </div>
+            <div class="clean-size" id="size-flatpak">Check</div>
+            <button class="btn-primary btn-clean" onclick="cleanItem('flatpak')">Prune</button>
+          </div>
+          <div class="clean-item" id="item-cache">
+            <div class="clean-info">
+              <div class="clean-title">User Cache</div>
+              <div class="clean-desc">General cache (~/.cache) - Safe delete?</div>
+            </div>
+            <div class="clean-size" id="size-cache">...</div>
+            <!-- No generic clean button for safety yet -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps View -->
+      <div id="view-apps" class="view-section hidden">
+        <h1>Installed Apps</h1>
+        <div class="filter-group">
+          <button class="btn-filter active" data-filter="all">All</button>
+          <button class="btn-filter" data-filter="pacman">Pacman</button>
+          <button class="btn-filter" data-filter="flatpak">Flatpak</button>
+          <button class="btn-filter" data-filter="snap">Snap</button>
+        </div>
+        <input type="text" id="app-search" placeholder="Search apps..." class="search-input" />
+        <div id="app-list" class="app-list">
+          <!-- Apps injected by JS -->
+          <div class="loading-spinner">Loading apps...</div>
+        </div>
+      </div>
+
+      <!-- Huge Files View -->
+      <div id="view-huge" class="view-section hidden">
+        <h1>Huge Files (>100MB)</h1>
+        <div class="toolbar">
+          <button id="btn-scan-huge" class="btn-primary">Scan Home</button>
+        </div>
+        <div id="huge-list" class="file-list">
+          <div class="placeholder-text">Click "Scan Home" to find large files.</div>
+        </div>
+      </div>
+
+      <!-- Dev Tools View -->
+      <div id="view-devtools" class="view-section hidden">
+        <h1>Developer Tools Caches</h1>
+        <div class="toolbar">
+          <button id="btn-scan-devtools" class="btn-primary">Scan Dev Tools</button>
+        </div>
+        <div id="devtools-list" class="app-list">
+          <!-- Reusing app-list style which is grid-like, or could make a new one -->
+          <div class="placeholder-text">Click "Scan Dev Tools" to find caches.</div>
+        </div>
+      </div>
+
+      <!-- Analyzer View -->
+      <div id="view-analyzer" class="view-section hidden">
+        <h1>Disk Analyzer</h1>
+        <div class="analyzer-toolbar">
+          <div id="analyzer-breadcrumbs" class="breadcrumbs">
+            <span class="crumb" onclick="scanDirectory('')">~</span>
+          </div>
+        </div>
+
+        <div class="list-header">
+          <div class="header-col"></div>
+          <div class="header-col" onclick="sortAnalyzer('name')">Name</div>
+          <div class="header-col" onclick="sortAnalyzer('percent')">Usage</div>
+          <div class="header-col" style="justify-content: flex-end;" onclick="sortAnalyzer('size')">Size</div>
+          <div class="header-col"></div>
+        </div>
+
+        <div id="analyzer-list" class="file-list">
+          <div class="placeholder-text">Click to scan...</div>
+        </div>
+      </div>
+
+      <!-- About View -->
+      <div id="view-about" class="view-section hidden">
+        <h1>About</h1>
+        <p>Linux Cache Cleaner v0.1.0</p>
+        <p>Built with Tauri & Rust.</p>
+      </div>
+    </main>
+
+    <!-- Log Console -->
+    <div id="log-console" class="log-console">
+      <div class="log-resize-handle" id="log-resize"></div>
+      <div class="log-header">
+        <span>Console Output</span>
+        <div class="log-actions">
+          <button class="btn-icon" id="btn-clear-log" title="Clear">🚫</button>
+          <button class="btn-icon" id="btn-toggle-log" title="Minimize">⬇️</button>
+        </div>
+      </div>
+      <div id="log-content" class="log-content">
+        <div class="log-entry"><i>Ready...</i></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MD3 Dialog Overlay -->
+  <div id="dialog-overlay" class="dialog-overlay hidden">
+    <div class="dialog-container">
+      <div class="dialog-content">
+        <h2 id="dialog-title" class="dialog-title"></h2>
+        <p id="dialog-message" class="dialog-message"></p>
+      </div>
+      <div class="dialog-actions">
+        <button id="dialog-cancel" class="btn-text">Cancel</button>
+        <button id="dialog-confirm" class="btn-filled">Confirm</button>
+      </div>
+    </div>
+  </div>
+  </div>
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

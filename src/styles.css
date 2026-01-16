@@ -1,0 +1,983 @@
+:root {
+  --font-family: 'JetBrains Mono', monospace;
+
+  /* Material Design 3 - Dark Theme (Default) */
+  --md-sys-color-background: #141218;
+  --md-sys-color-on-background: #e6e1e5;
+
+  --md-sys-color-surface: #141218;
+  --md-sys-color-surface-container: #211f26;
+  --md-sys-color-surface-container-high: #2b2930;
+  --md-sys-color-on-surface: #e6e1e5;
+  --md-sys-color-on-surface-variant: #cac4d0;
+
+  --md-sys-color-primary: #d0bcff;
+  --md-sys-color-on-primary: #381e72;
+  --md-sys-color-primary-container: #4f378b;
+  --md-sys-color-on-primary-container: #eaddff;
+
+  --md-sys-color-secondary: #ccc2dc;
+  --md-sys-color-on-secondary: #332d41;
+  --md-sys-color-secondary-container: #4a4458;
+  --md-sys-color-on-secondary-container: #e8def8;
+
+  --md-sys-color-error: #f2b8b5;
+  --md-sys-color-on-error: #601410;
+
+  --md-sys-color-outline: #938f99;
+  --md-sys-color-outline-variant: #49454f;
+
+  /* Shapes */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Legacy mapping for existing components */
+  --bg-app: var(--md-sys-color-background);
+  --bg-sidebar: var(--md-sys-color-surface-container);
+  /* Navigation Rail style */
+  --bg-card: var(--md-sys-color-surface-container-high);
+  --bg-card-hover: var(--md-sys-color-surface-container);
+  /* Inverted for contrast or just lighter */
+  --accent-primary: var(--md-sys-color-primary);
+  --accent-secondary: var(--md-sys-color-secondary);
+  --text-main: var(--md-sys-color-on-background);
+  --text-muted: var(--md-sys-color-on-surface-variant);
+  --border-color: var(--md-sys-color-outline-variant);
+
+  --radius-sm: var(--md-sys-shape-corner-small);
+  /* Added for crumb */
+  --radius-md: var(--md-sys-shape-corner-medium);
+  --radius-lg: var(--md-sys-shape-corner-large);
+
+  /* Neumorphic shadows (still using original values as MD3 doesn't define these directly) */
+  --shadow-light: #323232;
+  /* Kept from original dark theme */
+  --shadow-dark: #242424;
+  /* Kept from original dark theme */
+  --neumorphic-out: 9px 9px 16px var(--shadow-dark), -9px -9px 16px var(--shadow-light);
+  --neumorphic-in: inset 6px 6px 10px var(--shadow-dark), inset -6px -6px 10px var(--shadow-light);
+  --neumorphic-flat: 5px 5px 10px var(--shadow-dark), -5px -5px 10px var(--shadow-light);
+  --accent-danger: #d63031;
+  /* Kept from original */
+}
+
+/* Light Theme Override */
+[data-theme="light"] {
+  --md-sys-color-background: #fdf8fd;
+  /* Surface */
+  --md-sys-color-on-background: #1c1b1f;
+
+  --md-sys-color-surface: #fdf8fd;
+  --md-sys-color-surface-container: #f3edf7;
+  /* Light purple tint */
+  --md-sys-color-surface-container-high: #ece6f0;
+
+  --md-sys-color-primary: #6750a4;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #eaddff;
+  --md-sys-color-on-primary-container: #21005d;
+
+  --md-sys-color-secondary: #625b71;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e8def8;
+  --md-sys-color-on-secondary-container: #1d192b;
+
+  --md-sys-color-error: #b3261e;
+  /* Kept from original MD3 light theme */
+  --md-sys-color-on-error: #ffffff;
+  /* Kept from original MD3 light theme */
+
+  --md-sys-color-outline: #79747e;
+  --md-sys-color-outline-variant: #c4c7c5;
+
+  /* Neumorphic shadows for light theme */
+  --shadow-light: #ffffff;
+  /* Kept from original light theme */
+  --shadow-dark: #a3b1c6;
+  /* Kept from original light theme */
+}
+
+/* Original dark theme block is now redundant as :root is dark theme by default */
+[data-theme="dark"] {
+  /* This block is now mostly redundant as :root defines the dark theme */
+  /* Keeping it empty or removing it depends on future needs. */
+  /* For now, it's effectively overridden by the :root definition. */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+/* Layout */
+.app-container {
+  display: flex;
+  height: 100%;
+}
+
+/* Sidebar */
+/* Sidebar - MD3 Navigation Drawer */
+.sidebar {
+  width: 280px;
+  /* Standard MD3 width */
+  background-color: var(--bg-sidebar);
+  border-right: none;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: none;
+  /* Flat */
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+  /* Optional rounded rail */
+}
+
+.brand {
+  height: 56px;
+  padding-left: 16px;
+  /* Align with nav items */
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--md-sys-color-on-surface);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: none;
+}
+
+.brand span {
+  color: var(--md-sys-color-primary);
+}
+
+.nav-item {
+  height: 56px;
+  padding: 0 16px 0 24px;
+  margin-bottom: 4px;
+  border-radius: var(--md-sys-shape-corner-full);
+  /* Stadium shape */
+  color: var(--md-sys-color-on-surface-variant);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ripple effect simulation */
+.nav-item:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  box-shadow: none;
+}
+
+.nav-item.active {
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-weight: 700;
+  box-shadow: none;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  margin-top: auto;
+  margin-bottom: 40px;
+  padding: 0 16px 0 24px;
+  height: 56px;
+  border-radius: var(--md-sys-shape-corner-full);
+  cursor: pointer;
+  background: transparent;
+  color: var(--md-sys-color-on-surface-variant);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.2s;
+  box-shadow: none;
+  border: 1px solid var(--md-sys-color-outline);
+}
+
+.theme-toggle:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+  transform: none;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  border-top-left-radius: var(--radius-lg);
+  background-color: var(--md-sys-color-background);
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  font-weight: 400;
+  /* MD3 usually lighter headings */
+  color: var(--md-sys-color-on-background);
+}
+
+/* Dashboard Cards - MD3 Elevated/Filled Card */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.card {
+  background-color: var(--bg-card);
+  padding: 20px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  border: none;
+  box-shadow: none;
+  /* Filled card style */
+  transition: background-color 0.2s;
+}
+
+.card:hover {
+  background-color: var(--md-sys-color-surface-container);
+  /* Slight elevation via color */
+  transform: none;
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--md-sys-color-on-surface-variant);
+  font-weight: 500;
+}
+
+.card .value {
+  font-size: 2.2rem;
+  font-weight: 400;
+  margin-top: 10px;
+  color: var(--md-sys-color-on-surface);
+  -webkit-text-fill-color: initial;
+  background: none;
+}
+
+/* Cleaner List */
+.cleaner-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.clean-item {
+  background-color: var(--md-sys-color-surface-container-high);
+  padding: 16px 24px;
+  border-radius: var(--md-sys-shape-corner-medium);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: none;
+  box-shadow: none;
+  transition: background-color 0.2s;
+}
+
+.clean-item:hover {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.crumb {
+  cursor: pointer;
+  color: var(--md-sys-color-primary);
+  padding: 6px 12px;
+  border-radius: var(--md-sys-shape-corner-small);
+  transition: all 0.2s;
+  box-shadow: none;
+  background: var(--md-sys-color-surface-container);
+  margin-right: 8px;
+}
+
+.crumb:hover {
+  background: var(--md-sys-color-surface-container-high);
+  transform: none;
+}
+
+.crumb.active {
+  color: var(--md-sys-color-on-surface);
+  background: transparent;
+  cursor: default;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.clean-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.clean-title {
+  font-weight: 500;
+  font-size: 1rem;
+  color: var(--md-sys-color-on-surface);
+}
+
+.clean-desc {
+  font-size: 0.85rem;
+  color: var(--md-sys-color-on-surface-variant);
+  margin-top: 4px;
+}
+
+.clean-size {
+  font-weight: 700;
+  color: var(--md-sys-color-primary);
+}
+
+/* Button - MD3 Filled Button */
+.btn-primary {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 500;
+  border: none;
+  padding: 10px 24px;
+  height: 40px;
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: none;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  box-shadow: none;
+  transform: none;
+}
+
+/* MD3 Dialog System */
+.dialog-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  /* MD3 Scrim */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.dialog-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.dialog-container {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-radius: var(--md-sys-shape-corner-large);
+  min-width: 280px;
+  max-width: 560px;
+  padding: 24px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+  /* Elevation 3 */
+  transform: scale(1);
+  transition: transform 0.2s ease;
+}
+
+.dialog-overlay.hidden .dialog-container {
+  transform: scale(0.9);
+}
+
+.dialog-content {
+  margin-bottom: 24px;
+}
+
+.dialog-title {
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface);
+  margin: 0 0 16px 0;
+}
+
+.dialog-message {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--md-sys-color-on-surface-variant);
+  margin: 0;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* MD3 Button Variants */
+.btn-filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 500;
+  border: none;
+  padding: 10px 24px;
+  height: 40px;
+  border-radius: var(--md-sys-shape-corner-full);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.btn-filled:hover {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.btn-text {
+  background-color: transparent;
+  color: var(--md-sys-color-primary);
+  font-weight: 500;
+  border: none;
+  padding: 10px 12px;
+  height: 40px;
+  border-radius: var(--md-sys-shape-corner-full);
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+.btn-text:hover {
+  background-color: rgba(var(--md-sys-color-primary), 0.08);
+}
+
+.btn-clean {
+  background-color: var(--accent-secondary);
+  box-shadow: 0 4px 15px rgba(0, 184, 148, 0.4);
+}
+
+/* Utilities */
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.view-section {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* App List styles */
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-size: 1rem;
+  margin-bottom: 20px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.filter-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.btn-filter {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.btn-filter:hover {
+  background-color: var(--bg-card-hover);
+  color: var(--text-main);
+}
+
+.btn-filter.active {
+  background-color: var(--accent-primary);
+  color: white;
+  border-color: var(--accent-primary);
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.app-item {
+  background-color: var(--bg-card);
+  padding: 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border-color);
+  transition: background-color 0.2s;
+}
+
+.app-item:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.app-info {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ... existing styles ... */
+
+/* Log Console */
+/* Log Console */
+.log-console {
+  background-color: var(--bg-sidebar);
+  /* Match dark theme */
+  border-top: 1px solid var(--border-color);
+  height: 180px;
+  /* Default height */
+  min-height: 35px;
+  /* Minimized height */
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: auto;
+  z-index: 1000;
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.3);
+  transition: height 0.1s;
+  /* Smooth resize manual, use transition for toggle */
+}
+
+/* When minimized class applied */
+.log-console.minimized {
+  height: 35px !important;
+  overflow: hidden;
+}
+
+.log-resize-handle {
+  height: 4px;
+  background: var(--border-color);
+  cursor: ns-resize;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.log-resize-handle:hover {
+  background: var(--accent-primary);
+}
+
+.log-header {
+  background-color: #1e1e1e;
+  padding: 0 12px;
+  height: 31px;
+  /* Fixed header height */
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  user-select: none;
+}
+
+.log-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.log-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.85rem;
+  color: #a0a0a0;
+}
+
+.log-entry {
+  margin-bottom: 4px;
+  line-height: 1.4;
+  word-break: break-all;
+}
+
+.log-info {
+  color: #74b9ff;
+}
+
+.log-success {
+  color: #55efc4;
+}
+
+.log-error {
+  color: #ff7675;
+}
+
+.log-cmd {
+  color: #dfe6e9;
+  font-weight: bold;
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 2px;
+  opacity: 0.7;
+}
+
+.btn-icon:hover {
+  opacity: 1;
+}
+
+/* Adjust main content to not be hidden by log */
+.main-content {
+  flex: 1;
+  padding: 30px 40px;
+  overflow-y: auto;
+  margin-bottom: 150px;
+  /* Space for log */
+}
+
+.app-name {
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 4px;
+}
+
+/* Huge Files */
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--bg-card);
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
+.file-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.file-path {
+  font-size: 0.9rem;
+  color: var(--text-main);
+  word-break: break-all;
+  font-family: monospace;
+}
+
+.file-size {
+  font-size: 0.85rem;
+  color: var(--accent-primary);
+  font-weight: bold;
+}
+
+.btn-delete {
+  background-color: rgba(255, 118, 117, 0.1);
+  color: #ff7675;
+  border: 1px solid rgba(255, 118, 117, 0.2);
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background-color: #ff7675;
+  color: white;
+}
+
+.placeholder-text {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+.toolbar {
+  margin-bottom: 10px;
+}
+
+.app-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-right: 6px;
+}
+
+.badge-pacman {
+  background-color: rgba(9, 132, 227, 0.2);
+  color: #0984e3;
+}
+
+.badge-flatpak {
+  background-color: rgba(0, 184, 148, 0.2);
+  color: #00b894;
+}
+
+.badge-snap {
+  background-color: rgba(253, 203, 110, 0.2);
+  color: #fdcb6e;
+}
+
+.btn-uninstall {
+  background-color: transparent;
+  border: 1px solid var(--accent-danger);
+  color: var(--accent-danger);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-uninstall:hover {
+  background-color: var(--accent-danger);
+  color: white;
+}
+
+/* Analyzer Styles (Refined) */
+.analyzer-toolbar {
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-family: monospace;
+  font-size: 1rem;
+  align-items: center;
+}
+
+.crumb-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1em;
+  padding: 4px;
+  border-radius: 4px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crumb-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.crumb-path {
+  margin-left: 8px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.crumb {
+  cursor: pointer;
+  color: var(--accent-primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+
+.crumb:hover {
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: underline;
+}
+
+.crumb.active {
+  color: var(--text-main);
+  cursor: default;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+/* List Header */
+.list-header {
+  display: grid;
+  /* Icon | Name | Usage | Size | Del */
+  grid-template-columns: 40px 1fr 140px 100px 40px;
+  gap: 15px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 4px;
+}
+
+.header-col {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.header-col:hover {
+  color: var(--text-main);
+}
+
+/* List Items */
+.dir-item {
+  display: grid;
+  grid-template-columns: 40px 1fr 140px 100px 40px;
+  gap: 15px;
+  padding: 8px 12px;
+  background: var(--bg-card);
+  border-radius: 6px;
+  /* slightly smaller radius for list feel */
+  margin-bottom: 4px;
+  /* tight spacing */
+  align-items: center;
+  transition: background 0.1s;
+  cursor: pointer;
+}
+
+.dir-item:hover {
+  background: #333;
+  /* Slightly lighter than card */
+}
+
+.dir-icon {
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  opacity: 0.8;
+}
+
+.dir-name-col {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  color: var(--text-main);
+}
+
+.dir-usage-col {
+  display: flex;
+  align-items: center;
+}
+
+.usage-track {
+  background: rgba(255, 255, 255, 0.1);
+  height: 6px;
+  border-radius: 3px;
+  width: 100%;
+  overflow: hidden;
+}
+
+.usage-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-primary), #a29bfe);
+  border-radius: 3px;
+}
+
+.dir-size {
+  text-align: right;
+  font-family: monospace;
+  font-size: 0.9em;
+  color: var(--text-main);
+}
+
+.dir-size small {
+  display: block;
+  font-size: 0.75em;
+  color: var(--text-muted);
+}
+
+.dir-action {
+  display: flex;
+  justify-content: center;
+}
+
+.btn-delete-icon {
+  background: none;
+  border: none;
+  color: var(--accent-danger);
+  cursor: pointer;
+  opacity: 0.6;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.btn-delete-icon:hover {
+  opacity: 1;
+  background: rgba(231, 76, 60, 0.1);
+}
